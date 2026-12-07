@@ -1,9 +1,9 @@
 :root {
-  --graphite: #1C1C1E;
-  --charcoal: #3B3A38;
-  --stone: #7B7872;
-  --parchment: #D9D5CB;
-  --paper: #EFECE4;
+  --paper-light: #F3F3F1;
+  --parchment: #DADAD7;
+  --parchment-edge: #B5B5B2;
+  --ink: #4A4A4A;
+  --ink-soft: #6E6E6E;
 }
 
 * { box-sizing: border-box; }
@@ -16,32 +16,37 @@ body {
   justify-content: center;
   padding: 24px;
   font-family: 'Cormorant Garamond', serif;
-  background: radial-gradient(ellipse at center, #34322f 0%, var(--graphite) 70%);
-  color: var(--charcoal);
+  color: var(--ink);
+  background: radial-gradient(ellipse at 40% 30%, var(--paper-light) 0%, var(--parchment) 60%, var(--parchment-edge) 100%);
+}
+
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  box-shadow: inset 0 0 120px rgba(90, 90, 90, 0.35);
 }
 
 .hero {
   width: min(92vw, 900px);
-  min-height: 70vh;
   display: flex;
   flex-direction: column;
   align-items: center;
-  justify-content: center;
   text-align: center;
-  padding: 60px 40px;
-  background: radial-gradient(ellipse at 30% 20%, var(--paper), var(--parchment) 70%, #B9B4A8 100%);
-  clip-path: polygon(0% 3%, 4% 0%, 9% 2%, 15% 0%, 22% 2%, 30% 0%, 38% 2%, 47% 0%, 55% 2%, 63% 0%, 72% 2%, 80% 0%, 88% 2%, 95% 0%, 100% 3%, 98% 12%, 100% 22%, 97% 35%, 100% 48%, 98% 60%, 100% 73%, 97% 85%, 100% 96%, 95% 100%, 88% 98%, 80% 100%, 70% 98%, 60% 100%, 50% 98%, 40% 100%, 30% 98%, 20% 100%, 12% 98%, 5% 100%, 0% 97%, 2% 85%, 0% 72%, 3% 60%, 0% 47%, 2% 35%, 0% 22%, 3% 10%);
+  padding: 40px 20px;
 }
 
 h1 {
   font-family: 'Philosopher', serif;
   font-size: clamp(1.8rem, 5vw, 3rem);
-  color: var(--graphite);
+  color: var(--ink);
   margin: 0 0 12px;
 }
 
 .subtitle {
   font-size: 1.4rem;
+  color: var(--ink-soft);
   margin: 0 0 30px;
 }
 
@@ -56,11 +61,11 @@ button {
   font-family: 'Philosopher', serif;
   font-size: 1.1rem;
   padding: 12px 24px;
-  background: var(--charcoal);
-  color: var(--paper);
-  border: 1px solid var(--graphite);
+  background: var(--ink);
+  color: var(--paper-light);
+  border: none;
   border-radius: 6px;
   cursor: pointer;
 }
 
-button:hover { background: var(--stone); }
+button:hover { background: var(--ink-soft); }
